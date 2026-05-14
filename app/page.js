@@ -720,16 +720,14 @@ function Contact() {
                 <div className="text-sm text-white/90 leading-relaxed">{COMPANY.address}</div>
               </div>
             </div>
-            <a href={`tel:${COMPANY.phone}`} className="block">
-              <div className="gradient-border rounded-2xl glass p-5 flex items-start gap-4 hover:bg-white/5 transition">
-                <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0"><Phone className="w-5 h-5 text-emerald-300" /></div>
-                <div className="flex-1">
-                  <div className="text-xs text-white/50 mb-1">Call Us</div>
-                  <div className="text-base font-semibold">{COMPANY.phone}</div>
-                  <a href={`tel:${COMPANY.phone2}`} className="text-base font-semibold block hover:text-emerald-300 transition">{COMPANY.phone2}</a>
-                </div>
+            <div className="gradient-border rounded-2xl glass p-5 flex items-start gap-4 hover:bg-white/5 transition">
+              <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0"><Phone className="w-5 h-5 text-emerald-300" /></div>
+              <div className="flex-1">
+                <div className="text-xs text-white/50 mb-1">Call Us</div>
+                <a href={`tel:${COMPANY.phone}`} className="text-base font-semibold block hover:text-emerald-300 transition">{COMPANY.phone}</a>
+                <a href={`tel:${COMPANY.phone2}`} className="text-base font-semibold block hover:text-emerald-300 transition">{COMPANY.phone2}</a>
               </div>
-            </a>
+            </div>
             <a href={`mailto:${COMPANY.email}`} className="block">
               <div className="gradient-border rounded-2xl glass p-5 flex items-start gap-4 hover:bg-white/5 transition">
                 <div className="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center shrink-0"><Mail className="w-5 h-5 text-blue-300" /></div>
