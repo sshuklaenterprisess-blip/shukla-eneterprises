@@ -377,16 +377,36 @@ function About() {
           initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={fadeUp}
           className="relative"
         >
-          <div className="relative gradient-border rounded-3xl overflow-hidden">
-            <img
-              src={COMPANY.founderPhoto}
-              alt="Sumit Shukla — Founder, Shukla Enterprises"
-              className="w-full h-[560px] object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#05060f] via-transparent to-transparent" />
+          <div className="relative gradient-border rounded-3xl overflow-hidden bg-gradient-to-br from-[#0a0d1e] via-[#0d1126] to-[#0a0d1e]">
+            <picture>
+              <source srcSet="/sumit_portrait.webp" type="image/webp" />
+              <img
+                src="/sumit_portrait.jpg"
+                alt="Sumit Shukla — Founder, Shukla Enterprises"
+                width={900}
+                height={1080}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-[420px] sm:h-[480px] lg:h-[560px] object-cover object-top"
+                style={{ display: 'block', backgroundColor: '#0a0d1e' }}
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none'
+                  const next = e.currentTarget.parentElement?.nextElementSibling
+                  if (next) next.classList.remove('hidden')
+                }}
+              />
+            </picture>
+            {/* Fallback if image fails */}
+            <div className="hidden absolute inset-0 flex-col items-center justify-center text-center p-8">
+              <div className="w-24 h-24 rounded-full bg-gradient-to-br from-amber-300 to-yellow-700 flex items-center justify-center font-bold text-3xl text-black shadow-2xl shadow-amber-500/30 mb-4">SS</div>
+              <div className="font-display text-2xl text-amber-300">Sumit Shukla</div>
+              <div className="text-sm text-white/60">Founder & CEO</div>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#05060f] via-transparent to-transparent pointer-events-none" />
             <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 glass-strong rounded-full px-3 py-1 border border-amber-400/30">
               <Award className="w-3.5 h-3.5 text-amber-300" />
-              <span className="text-[11px] font-medium text-amber-100">Founder & CEO</span>
+              <span className="text-[11px] font-medium text-amber-100">Founder &amp; CEO</span>
             </div>
           </div>
           <motion.div
