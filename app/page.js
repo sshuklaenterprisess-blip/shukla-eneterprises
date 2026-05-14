@@ -8,7 +8,8 @@ import {
   CreditCard, FileText, Plane, Hotel, Bus, Car, IdCard, ShieldCheck,
   Building2, Receipt, Briefcase, FileCheck, Wallet, Send,
   Star, CheckCircle2, Sparkles, TrendingUp, ChevronDown,
-  PhoneCall, Headphones, Stamp, FileSignature
+  PhoneCall, Headphones, Stamp, FileSignature,
+  Megaphone, Gavel, ScrollText
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -22,10 +23,13 @@ const COMPANY = {
   name: 'Shukla Enterprises',
   founder: 'Sumit Shukla',
   gst: '07IMSPS7376R1ZC',
-  phone: '+91 98765 43210',
-  whatsapp: '919876543210',
+  phone: '+91 89208 25390',
+  phone2: '+91 97162 83041',
+  whatsapp: '918920825390',
+  waText: 'Hi%20Shukla%20Enterprises%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.',
   email: 'info@shuklaenterprises.in',
   address: '3829/7 Shop No. 3, Old Plot 70, In Front of Metro Pillar 233, Kanhaiya Nagar, Tri Nagar, Delhi – 110035, India',
+  founderPhoto: '/sumit_portrait.jpg',
 }
 
 const NAV = [
@@ -53,6 +57,9 @@ const DOMESTIC_SERVICES = [
   { icon: Building2, title: 'Pvt Ltd Company', desc: 'Company registration & ROC', color: 'from-indigo-600 to-blue-800' },
   { icon: Briefcase, title: 'Government Forms', desc: 'All online govt form services', color: 'from-blue-500 to-violet-700' },
   { icon: CreditCard, title: 'Credit Card to Bank', desc: 'Transfer assistance, fast & safe', color: 'from-cyan-500 to-indigo-700' },
+  { icon: Megaphone, title: 'Digital Marketing', desc: 'SEO, social media & ads campaigns', color: 'from-amber-500 to-yellow-600' },
+  { icon: Gavel, title: 'GEM Tender', desc: 'Government e-Marketplace tender bidding', color: 'from-yellow-500 to-amber-700' },
+  { icon: ScrollText, title: 'GEM Assistance', desc: 'GEM seller registration & catalog setup', color: 'from-amber-400 to-orange-600' },
 ]
 
 const INTERNATIONAL_SERVICES = [
@@ -134,13 +141,13 @@ function Navbar() {
       <div className={`mx-auto max-w-7xl px-4 transition-all duration-500 ${scrolled ? 'mt-2' : 'mt-3'}`}>
         <div className={`flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 ${scrolled ? 'glass-strong shadow-2xl' : 'glass'}`}>
           <a href="#home" className="flex items-center gap-2.5">
-            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center font-display text-lg font-bold shadow-lg shadow-blue-500/30">
-              S
-              <div className="absolute inset-0 rounded-xl ring-1 ring-white/20" />
+            <div className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#1a1a1a] to-black flex items-center justify-center font-display text-lg font-bold shadow-lg shadow-amber-500/20 border border-amber-400/40">
+              <span className="bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">S</span>
+              <div className="absolute inset-0 rounded-xl ring-1 ring-amber-400/30" />
             </div>
             <div className="leading-tight">
-              <div className="font-display text-base sm:text-lg font-bold gradient-text">Shukla Enterprises</div>
-              <div className="text-[10px] text-blue-300/70 -mt-0.5 hidden sm:block">Documentation • Travel • International</div>
+              <div className="font-display text-base sm:text-lg font-bold bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">Shukla Enterprises</div>
+              <div className="text-[10px] text-amber-300/70 -mt-0.5 hidden sm:block">Documentation • Travel • International</div>
             </div>
           </a>
           <div className="hidden lg:flex items-center gap-1">
@@ -234,7 +241,7 @@ function Hero() {
                 Apply Now <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
             </a>
-            <a href={`https://wa.me/${COMPANY.whatsapp}?text=Hi%20Shukla%20Enterprises%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`} target="_blank" rel="noopener noreferrer">
+            <a href={`https://wa.me/${COMPANY.whatsapp}?text=${COMPANY.waText}`} target="_blank" rel="noopener noreferrer">
               <Button size="lg" variant="outline" className="glass border-white/15 hover:bg-white/10 text-white rounded-xl px-7 py-6 text-base font-semibold">
                 <MessageCircle className="w-5 h-5 mr-2 text-emerald-400" /> Contact on WhatsApp
               </Button>
@@ -372,25 +379,29 @@ function About() {
         >
           <div className="relative gradient-border rounded-3xl overflow-hidden">
             <img
-              src="https://images.unsplash.com/photo-1589386417686-0d34b5903d23?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
-              alt="Shukla Enterprises Office"
-              className="w-full h-[500px] object-cover"
+              src={COMPANY.founderPhoto}
+              alt="Sumit Shukla — Founder, Shukla Enterprises"
+              className="w-full h-[560px] object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#05060f] via-transparent to-transparent" />
+            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 glass-strong rounded-full px-3 py-1 border border-amber-400/30">
+              <Award className="w-3.5 h-3.5 text-amber-300" />
+              <span className="text-[11px] font-medium text-amber-100">Founder & CEO</span>
+            </div>
           </div>
           <motion.div
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="absolute -bottom-6 -right-4 sm:right-6 glass-strong rounded-2xl p-5 shadow-2xl max-w-[260px]"
+            className="absolute -bottom-6 -right-4 sm:right-6 glass-strong rounded-2xl p-5 shadow-2xl max-w-[280px] border border-amber-400/20"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center font-bold text-white">SS</div>
+              <div className="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 flex items-center justify-center font-bold text-black shadow-lg shadow-amber-500/30">SS</div>
               <div>
                 <div className="text-sm font-semibold">{COMPANY.founder}</div>
-                <div className="text-xs text-white/60">Founder & CEO</div>
+                <div className="text-xs text-amber-300/80">Founder & CEO</div>
               </div>
             </div>
-            <p className="text-xs text-white/70 italic">"Your trusted documentation & travel partner — built on speed, trust & service."</p>
+            <p className="text-xs text-white/70 italic leading-relaxed">"Your trusted documentation & travel partner — built on speed, trust & service."</p>
           </motion.div>
         </motion.div>
 
@@ -712,9 +723,10 @@ function Contact() {
             <a href={`tel:${COMPANY.phone}`} className="block">
               <div className="gradient-border rounded-2xl glass p-5 flex items-start gap-4 hover:bg-white/5 transition">
                 <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0"><Phone className="w-5 h-5 text-emerald-300" /></div>
-                <div>
+                <div className="flex-1">
                   <div className="text-xs text-white/50 mb-1">Call Us</div>
                   <div className="text-base font-semibold">{COMPANY.phone}</div>
+                  <a href={`tel:${COMPANY.phone2}`} className="text-base font-semibold block hover:text-emerald-300 transition">{COMPANY.phone2}</a>
                 </div>
               </div>
             </a>
@@ -810,8 +822,10 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center font-display text-lg font-bold">S</div>
-            <div className="font-display text-lg font-bold gradient-text">Shukla Enterprises</div>
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1a1a1a] to-black border border-amber-400/40 flex items-center justify-center font-display text-lg font-bold shadow-lg shadow-amber-500/20">
+              <span className="bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">S</span>
+            </div>
+            <div className="font-display text-lg font-bold bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">Shukla Enterprises</div>
           </div>
           <p className="text-sm text-white/60 leading-relaxed">India's trusted digital documentation & travel service partner. Helping you navigate government paperwork, travel and international services with speed and care.</p>
           <div className="flex gap-2.5 mt-5">
@@ -837,10 +851,10 @@ function Footer() {
         <div>
           <h4 className="font-semibold mb-4 text-white">Contact</h4>
           <ul className="space-y-3 text-sm text-white/60">
-            <li className="flex gap-2.5"><MapPin className="w-4 h-4 mt-0.5 text-blue-300 shrink-0" /><span>{COMPANY.address}</span></li>
-            <li className="flex gap-2.5"><Phone className="w-4 h-4 mt-0.5 text-blue-300 shrink-0" /><a href={`tel:${COMPANY.phone}`} className="hover:text-white">{COMPANY.phone}</a></li>
-            <li className="flex gap-2.5"><Mail className="w-4 h-4 mt-0.5 text-blue-300 shrink-0" /><a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a></li>
-            <li className="flex gap-2.5"><Receipt className="w-4 h-4 mt-0.5 text-blue-300 shrink-0" /><span className="font-mono">GST: {COMPANY.gst}</span></li>
+            <li className="flex gap-2.5"><MapPin className="w-4 h-4 mt-0.5 text-amber-300 shrink-0" /><span>{COMPANY.address}</span></li>
+            <li className="flex gap-2.5"><Phone className="w-4 h-4 mt-0.5 text-amber-300 shrink-0" /><div className="flex flex-col"><a href={`tel:${COMPANY.phone}`} className="hover:text-white">{COMPANY.phone}</a><a href={`tel:${COMPANY.phone2}`} className="hover:text-white">{COMPANY.phone2}</a></div></li>
+            <li className="flex gap-2.5"><Mail className="w-4 h-4 mt-0.5 text-amber-300 shrink-0" /><a href={`mailto:${COMPANY.email}`} className="hover:text-white">{COMPANY.email}</a></li>
+            <li className="flex gap-2.5"><Receipt className="w-4 h-4 mt-0.5 text-amber-300 shrink-0" /><span className="font-mono">GST: {COMPANY.gst}</span></li>
           </ul>
         </div>
       </div>
@@ -856,7 +870,7 @@ function Footer() {
 function FloatingWhatsApp() {
   return (
     <a
-      href={`https://wa.me/${COMPANY.whatsapp}?text=Hi%20Shukla%20Enterprises%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.`}
+      href={`https://wa.me/${COMPANY.whatsapp}?text=${COMPANY.waText}`}
       target="_blank" rel="noopener noreferrer"
       className="fixed bottom-6 right-6 z-40 group"
       aria-label="WhatsApp Shukla Enterprises"
